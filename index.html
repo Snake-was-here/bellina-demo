@@ -114,8 +114,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 96px;color:var(--muted);f
   <div class="hero">
     <div>
       <div class="eyebrow">Grožio salonas Mažeikiuose</div>
-      <h1>Kirpykla, manikiūras ir makiažas vienoje vietoje</h1>
-      <p class="lead">Užsiregistruokite internetu per minutę — laiką patvirtinsime telefonu. Arba tiesiog paskambinkite, kaip įprasta.</p>
+      <h1>Grožis vienoje vietoje Mažeikiuose</h1>
+      <p class="lead">Kirpykla, manikiūras, makiažas ir kosmetologija. Užsiregistruokite internetu — laiką patvirtinsime telefonu. Arba tiesiog paskambinkite, kaip įprasta.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#registracija">Registruotis</a>
         <a class="btn btn-ghost" href="tel:+37044325650">Skambinti</a>
@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 96px;color:var(--muted);f
 <section class="why">
   <div class="wrap">
     <h2>Kodėl Bellina</h2>
-    <p class="section-sub">Mažeikių klientės mus vertina aukštai — ir grįžta.</p>
+    <p class="section-sub">Tai, ką rodo klientų įvertinimas.</p>
     <div class="why-grid">
       <div>
         <div class="big">4,8</div>
@@ -177,8 +177,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 96px;color:var(--muted);f
       </div>
       <div>
         <div class="big">1</div>
-        <h3>Minutė registracijai</h3>
-        <p>Palikite užklausą internetu, o laiką suderinsime telefonu jums patogiu metu.</p>
+        <h3>Užklausa internetu</h3>
+        <p>Palikite užklausą internetu, o laiką patvirtinsime telefonu.</p>
       </div>
     </div>
   </div>
@@ -203,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 96px;color:var(--muted);f
             </div>
             <div class="field">
               <label for="phone">Telefonas</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9][0-9 ]{7,}" title="Įveskite telefono numerį" required>
             </div>
           </div>
           <div class="field">
@@ -275,6 +275,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 96px;color:var(--muted);f
 </nav>
 
 <script>
+document.getElementById('day').min = new Date().toISOString().split('T')[0];
 document.querySelectorAll('[data-service]').forEach(function(link){
   link.addEventListener('click', function(){
     document.getElementById('service').value = link.getAttribute('data-service');
